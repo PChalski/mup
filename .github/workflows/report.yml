@@ -1,0 +1,22 @@
+name: report
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin texlive-luatex texlive-latex-extra texlive-lang-polish texlive-fonts-recommended lmodern
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - run: quarto render bs_raport.ipynb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raport-${{ github.sha }}
+          path: bs_raport.pdf
